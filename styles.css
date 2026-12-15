@@ -252,6 +252,14 @@ footer span{margin-right:auto;font-size:.83rem;color:#646467}
 }
 .brand{display:block;flex:none;width:110px;transition:transform .3s}
 .brand:hover{transform:scale(1.04) rotate(-3deg)}
+header .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;height:46px}
+header .brand img{width:88px;flex:none}
+header .brand span{margin-top:-4px;padding-left:.48em;letter-spacing:.48em;font:800 11px/1 "DM Sans",sans-serif;color:var(--ink)}
+@media(max-width:960px){
+ header .brand{height:42px}
+ header .brand img{width:74px}
+ header .brand span{font-size:9.5px}
+}
 @media(min-width:961px) and (max-width:1140px){
  .bar nav{gap:16px}.bar{gap:18px}.bar nav a{font-size:.915rem}
  .brand{width:98px}
