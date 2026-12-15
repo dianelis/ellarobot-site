@@ -140,7 +140,7 @@ function project(surface,{u,v}){
 }
 const scanFrom=Math.min(...surfaces.map(n=>n.right-n.length))-10;
 const scanTo=Math.max(...surfaces.map(n=>n.right))+10;
-const home={x:482,y:208};
+const home={x:430,y:208};
 let currentTip=home;
 const between=(a,b,t,lift=0)=>({
   x:a.x+(b.x-a.x)*ease(t),
@@ -156,12 +156,14 @@ const armGeometry={
   tipX:36,tipY:150
 };
 function positionArm({x,y}){
-  currentTip={x,y};
   const {lowerLength:a,upperLength:b,headScale,tipX,tipY}=armGeometry;
   const ax=206,ay=326;
-  const wx=x-tipX*headScale,wy=y-tipY*headScale;
-  const ux=wx-ax,uy=wy-ay;
-  const d=Math.hypot(ux,uy);
+  // Keep the wrist on the arm when a drag reaches beyond both links.
+  const ux=x-tipX*headScale-ax,uy=y-tipY*headScale-ay;
+  const distance=Math.hypot(ux,uy);
+  const d=Math.min(distance,a+b);
+  const wx=ax+ux*d/distance,wy=ay+uy*d/distance;
+  currentTip={x:wx+tipX*headScale,y:wy+tipY*headScale};
   const shoulder=Math.atan2(uy,ux)-Math.acos(Math.max(-1,Math.min(1,(d*d+a*a-b*b)/(2*a*d))));
   const ex=ax+a*Math.cos(shoulder),ey=ay+a*Math.sin(shoulder);
   const elbow=Math.atan2(wy-ey,wx-ex);
