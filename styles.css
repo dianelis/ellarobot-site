@@ -143,6 +143,12 @@ footer span{margin-right:auto;font-size:.83rem;color:#646467}
 .brush{width:min(8.6vw,13svh);aspect-ratio:254/1190;--angle:32deg;top:14%;right:16%;animation-delay:-5.6s;animation-duration:7.8s}
 .brush i{background-size:493.7% auto;background-position:85.3% 49%}
 .waitlist .brush{left:9.5%;top:11%;--angle:-32deg;width:min(8vw,12svh)}
+/* Anchor the paint to the drop on the rotated manicure sprite. */
+.brush-tip{position:absolute;left:51.6%;top:96%;pointer-events:none}
+.waitlist .brush.held{transition:none}
+.polish-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.polish-trail.painting~.wrap h2{filter:drop-shadow(0 0 2px white) drop-shadow(0 0 4px white)}
+.polish-trail.painting~.wrap p{text-shadow:0 0 3px white,0 0 6px white,0 0 9px white}
 .waitlist .silver{left:auto;right:6.5%;top:13%;--angle:18deg;width:min(8vw,12svh)}
 .waitlist .lilac{right:17%;top:43%;--angle:48deg}
 @media(max-aspect-ratio:11/10){

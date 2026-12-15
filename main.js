@@ -293,12 +293,98 @@ function pick(i){
   demo.setAttribute("aria-label","Ella Robot painting all five nails on a hand in "+name+".");
   runDemo();
 }
+
+// Measure the droplet itself so grabbing the cap, tilting the brush and
+// scrolling the page all leave the stroke in the right place.
+function polishTrail(brush,tip){
+  const canvas=$(".polish-trail");
+  const ctx=canvas.getContext("2d");
+  let prev, width, fade, direction, length, radius;
+  function point(){
+    const drop=tip.getBoundingClientRect(), area=canvas.getBoundingClientRect();
+    return {x:drop.left-area.left,y:drop.top-area.top};
+  }
+  function start(){
+    prev=point();
+    width=Math.max(12,brush.offsetWidth*.47);
+    direction=null;
+    length=0;
+    radius=.32*width;
+  }
+  function paint(){
+    const next=point(), dx=next.x-prev.x, dy=next.y-prev.y;
+    const distance=Math.hypot(dx,dy);
+    if(distance<.5)return;
+    if(fade){
+      fade.cancel();
+      fade=null;
+    }
+    if(!canvas.width){
+      const scale=Math.min(devicePixelRatio,2,4096/Math.max(canvas.clientWidth,canvas.clientHeight));
+      canvas.width=Math.round(canvas.clientWidth*scale);
+      canvas.height=Math.round(canvas.clientHeight*scale);
+      ctx.scale(scale,scale);
+      ctx.lineCap="round";
+      canvas.classList.add("painting");
+    }
+    // A flat brush fans out on a downstroke and narrows as it sweeps
+    // sideways. Blend turns in short steps to keep the wet edge continuous.
+    const target=Math.atan2(dy,dx);
+    direction??=target;
+    const count=Math.min(600,Math.ceil(distance/1.6)), step=distance/count;
+    const turn=1-Math.exp(-step/(width*.35));
+    for(let i=0;i<count;i++){
+      const x=prev.x+dx*i/count, y=prev.y+dy*i/count;
+      direction+=Math.atan2(Math.sin(target-direction),Math.cos(target-direction))*turn;
+      const across=Math.sin(direction-.48);
+      const spread=width*(.27+.25*across*across);
+      radius+=(spread-radius)*turn;
+      length+=step;
+      const nx=-Math.sin(direction)*radius, ny=Math.cos(direction)*radius;
+      const polish=ctx.createLinearGradient(x-nx,y-ny,x+nx,y+ny);
+      const shine=.18+.05*Math.sin(length/width);
+      polish.addColorStop(0,"#400c5e");
+      polish.addColorStop(.055,"#681b93");
+      polish.addColorStop(shine-.045,"#8e35ba");
+      polish.addColorStop(shine,"#e2a5ff");
+      polish.addColorStop(shine+.035,"#8323b2");
+      polish.addColorStop(.36,"#651397");
+      polish.addColorStop(.41,"#731fa8");
+      polish.addColorStop(.47,"#621692");
+      polish.addColorStop(.73,"#4a0d6a");
+      polish.addColorStop(.88,"#65178e");
+      polish.addColorStop(.92,"#571078");
+      polish.addColorStop(.96,"#791fa5");
+      polish.addColorStop(1,"#400c5e");
+      ctx.strokeStyle=polish;
+      ctx.lineWidth=radius*2;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(x+dx/count,y+dy/count);
+      ctx.stroke();
+    }
+    prev=next;
+  }
+  function finish(){
+    if(!canvas.width || fade)return;
+    fade=canvas.animate([{opacity:1},{opacity:0}],{delay:1700,duration:reduced.matches?0:1350,easing:"ease-in-out"});
+    fade.onfinish=()=>{
+      canvas.width=canvas.height=0;
+      canvas.classList.remove("painting");
+      fade=null;
+    };
+  }
+  return {start,paint,finish};
+}
+
 // Keep the resting positions in CSS. Pointer displacement is layered over
 // the floating animation so a throw never changes the page layout.
 function makeMovable(handle, shade) {
   const isPod = shade !== undefined;
   const art = isPod ? handle.firstElementChild : handle;
   const isRobot = handle === product;
+  const tip=art.querySelector(".brush-tip");
+  const trail=tip && polishTrail(art,tip);
   const tilt = isRobot ? 5 : 15;
   // One picture frame is rotated. Translate its decorations in screen axes.
   const frameAngle = parseFloat(getComputedStyle(handle.parentElement).rotate) || 0;
@@ -310,7 +396,11 @@ function makeMovable(handle, shade) {
   function render(){
     art.style.setProperty("--drag-x", x+"px");
     art.style.setProperty("--drag-y", y+"px");
-    if(!reduced.matches)art.style.rotate = base + tilt*Math.tanh(x/190 + vx/1800) + "deg";
+    // Keep the brush steady during a stroke, even on a fast direction change.
+    if(!reduced.matches){
+      const rotation=trail && grip ? 4*Math.tanh(x/190) : tilt*Math.tanh(x/190 + vx/1800);
+      art.style.rotate=base+rotation+"deg";
+    }
   }
   function reset(){
     cancelAnimationFrame(raf);
@@ -368,6 +458,7 @@ function makeMovable(handle, shade) {
     x=px;y=py;
     last=e.timeStamp;
     render();
+    trail?.paint();
     if(isPod)demo.classList.toggle("receiving",overRobot(e));
     if(isRobot)stage.classList.add("explored");
   }
@@ -376,6 +467,7 @@ function makeMovable(handle, shade) {
     const dropped=e.type==="pointerup";
     if(dropped && (e.clientX!==grip.px || e.clientY!==grip.py))follow(e);
     grip=null;
+    trail?.finish();
     if(isPod){
       demo.classList.remove("receiving");
       if(dropped && moved && overRobot(e))pick(shade);
@@ -393,6 +485,7 @@ function makeMovable(handle, shade) {
     handle.setPointerCapture(e.pointerId);
     moved=false;vx=vy=0;last=e.timeStamp;
     art.classList.add("in-motion","held");
+    trail?.start();
     if(isPod)demo.style.setProperty("--hover-tone",shades[shade][1]);
   });
   handle.addEventListener("pointermove",e=>{
