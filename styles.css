@@ -338,7 +338,10 @@ details[open] p{animation:appear .32s ease-out}
 .keepsake .bow{width:45%;left:4%;top:-8%;rotate:-14deg}
 .keepsake .star{width:25%;right:6%;bottom:11%}
 .keepsake .small{width:13%;right:3%;bottom:33%}
-.people article{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:.86rem}
+.people article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.86rem 1rem}
+.people h3 a{display:flex;align-items:center;width:fit-content;gap:.43em;min-height:44px;margin-block:-6px;border-radius:5px;transition:color .2s}
+.people h3 img{width:.92em;height:.92em;flex:none}
+.people h3 a:is(:hover,:focus-visible){color:#0a66c2}
 .people article+article{border-top:1px solid #d4cfee;padding-top:1.75rem;margin-top:1.75rem}
 .people span{font:640 1rem/1.35 Quicksand,sans-serif;color:#4f4190}
 .message a{color:var(--link);text-decoration:underline;text-underline-offset:.21em}
@@ -404,10 +407,12 @@ footer span{color:#534874}
  footer .brand{width:78px}
  footer span{flex-basis:100%}
 }
-@media(max-width:400px){
- .intro h2,.team h2,.steps h2{font-size:9.35vw}
+@media(max-width:480px){
  .people article{display:flex;flex-direction:column;align-items:start;gap:.36em}
  .people p{margin-top:.45em}
+}
+@media(max-width:400px){
+ .intro h2,.team h2,.steps h2{font-size:9.35vw}
  .ctas{gap:8px}
  .ctas .btn,.ctas .glass{font-size:.96rem}
 }
