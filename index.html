@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" as="image" href="assets/charm.webp">
   <link rel="preload" as="image" href="assets/sky.webp">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="styles.css?v=hand">
+  <script defer src="main.js?v=hand"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +108,7 @@
     <h2>pick a pod. <br><span class="gloss">get polished.</span></h2>
     <div class="accordion">
      <details open><summary>Pick your polish</summary><p>Pop an Ella Robot polish pod into place. Swap it out whenever you’re in the mood for a new shade.</p></details>
-     <details><summary>Rest your hand</summary><p>Set your hand on the rest, with one fingertip in each guide. Your hand stays still while the arm moves.</p></details>
+     <details><summary>Rest your hand</summary><p>Place your hand palm down on the rest with your fingers slightly apart. Keep it still while the arm moves.</p></details>
      <details><summary>Trace each nail</summary><p>Ella Robot uses its camera to find the edges of each nail and plan where the brush will go.</p></details>
      <details><summary>Brush on the color</summary><p>The brush sweeps polish from cuticle to tip, moving from one nail to the next until all five are painted.</p></details>
     </div>
@@ -121,25 +121,22 @@
   <div class="color-studio">
    <h2>watch <span>ella robot</span> paint.</h2>
    <p class="demo-tip"><span>Tap a pod or drag it onto the robot to paint all five nails.</span><span>Choose a polish pod to see the shade on all five nails.</span></p>
-   <div class="demo" role="img" aria-label="Ella Robot painting five nails in Ultraviolet.">
+   <div class="demo" role="img" aria-label="Ella Robot painting all five nails on a hand in Ultraviolet.">
     <svg class="cradle" viewBox="0 0 704 500" aria-hidden="true">
      <defs>
       <linearGradient id="pearlRest" x2=".3" y2="1">
        <stop stop-color="#eee8ff"/><stop offset=".24" stop-color="#fff"/>
        <stop offset=".64" stop-color="#ebe9ff"/><stop offset=".89" stop-color="#e1dafb"/><stop offset="1" stop-color="#fff"/>
       </linearGradient>
-      <linearGradient id="fingerBed" x2="0" y2="1">
-       <stop stop-color="#a197ce"/><stop offset=".39" stop-color="#d5cef6"/><stop offset=".94" stop-color="#efedff"/>
-      </linearGradient>
-      <path id="restTop" d="M364 348 Q369 286 431 265 C492 245 590 256 635 287 Q680 317 673 372 Q662 433 502 434 Q341 436 364 348Z"/>
+      <path id="restTop" d="M357 335 C357 257 405 232 503 232 C619 232 671 260 675 332 C680 411 629 438 509 438 C407 438 357 413 357 335Z"/>
      </defs>
      <ellipse cx="515" cy="462" rx="185" ry="29" fill="url(#chassisShade)"/>
      <use href="#restTop" y="35" fill="url(#silverEdge)" stroke="#887cb5"/>
      <use href="#restTop" y="30" fill="url(#violetLed)" stroke="#dbf6ff" stroke-width="1.5"/>
      <use href="#restTop" y="24" fill="url(#shellX)" stroke="white" stroke-width="2"/>
      <use href="#restTop" fill="url(#pearlRest)" stroke="#fff" stroke-width="3"/>
-     <path d="M382 342 C388 306 411 291 439 293 Q469 296 476 328 Q484 375 458 388 C417 405 373 389 382 342Z" fill="url(#fingerBed)" stroke="#fff" stroke-width="3"/>
-     <g class="guides" fill="url(#fingerBed)" stroke="#fff" stroke-width="2"></g>
+     <use href="#restTop" transform="translate(515 335) scale(.942 .912) translate(-515 -335)" fill="none" stroke="#baaee1" stroke-opacity=".5" stroke-width="1.4"/>
+     <image href="assets/hand.svg" width="800" height="500"/>
     </svg>
     <div class="demo-nail">
      <img src="assets/tips.webp" width="360" height="754" alt="">

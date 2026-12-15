@@ -432,7 +432,7 @@ footer span{color:#534874}
 .demo-tip{font-size:clamp(1.08rem,1.48vw,1.35rem);line-height:1.4;margin:.77rem auto 0;text-wrap:balance}
 .demo-tip span+span{display:none}
 .demo{position:relative;width:min(96%,clamp(460px,62svh,730px));aspect-ratio:704/500;margin:clamp(24px,3.75svh,44px) auto 22px;--tone:#6915e2}
-.cradle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cradle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .painter{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 12px #48368332);overflow:visible;pointer-events:none}
 /* Leave room below the palette for the shade name and replay on short screens. */
 @media(min-width:761px) and (max-height:850px){
@@ -444,16 +444,16 @@ footer span{color:#534874}
  .chooser .palette{padding-block:10px}
  .palette .sample{width:clamp(52px,min(5.65vw,10svh),84px)}
 }
-/* The tips point right. Foreshorten their widths to show them lying flat. */
-.demo-nail{position:absolute;transform-origin:0 0;transform:scaleY(var(--depth)) rotate(90deg);filter:drop-shadow(2px 0 2px #39206166)}
-.demo-nail img{filter:grayscale(1) contrast(.42) brightness(1.91) sepia(.19) hue-rotate(211deg) saturate(2.1)}
+/* The top center of the polish artwork is the free edge of the nail. */
+.demo-nail{position:absolute;transform-origin:0 0;transform:rotate(calc(var(--angle) - 90deg)) translateX(-50%);filter:drop-shadow(-.8px 0 1px #63234780);pointer-events:none}
+.demo-nail img{height:100%;filter:grayscale(1) sepia(.58) saturate(1.65) hue-rotate(313deg) contrast(.38) brightness(1.88)}
 .demo-nail canvas{position:absolute;inset:0;width:100%;height:100%}
 .demo-nail .flare{top:24%;width:47%;left:0}
 .demo.running .flare,.demo-nail:not(:first-of-type) .flare{visibility:hidden}
-.scan{position:absolute;top:51%;height:35.5%;transform:translateX(-50%);width:3px;opacity:0;background:linear-gradient(transparent,#70fffa 12%,#fff 49%,#70fffa 88%,transparent);box-shadow:0 0 9px #02e5ee,0 0 15px #13cfff;pointer-events:none}
+.scan{position:absolute;top:48%;height:40%;transform:translateX(-50%);width:3px;opacity:0;background:linear-gradient(transparent,#70fffa 12%,#fff 49%,#70fffa 88%,transparent);box-shadow:0 0 9px #02e5ee,0 0 15px #13cfff;pointer-events:none}
 .scan:before{content:"";position:absolute;right:0;top:10%;bottom:10%;width:22px;background:linear-gradient(90deg,transparent,#71f9ffaf)}
 .color-studio>.star{width:9%;top:31%;left:6%;rotate:12deg;animation:drift 6s ease-in-out infinite alternate}
-.color-studio>.small{left:auto;right:9%;top:56%;width:6%;animation-delay:-2s}
+.color-studio>.small{left:auto;right:9%;top:43%;width:6%;animation-delay:-2s}
 .demo-info{margin-top:12px;display:flex;justify-content:center;align-items:center;gap:16px;font:650 1.125rem/1.4 Quicksand,sans-serif;min-height:44px}
 #shade-name,#replay{text-transform:lowercase}
 #replay{position:relative;color:#533697;min-height:44px;font-size:1rem;font-weight:650;display:flex;align-items:center;gap:7px;padding-left:16px}

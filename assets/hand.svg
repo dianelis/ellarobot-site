@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <title>Right hand resting palm down with the fingertips facing left</title>
+  <defs>
+    <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="520" y1="263" x2="527" y2="406">
+      <stop stop-color="#cb7a65"/>
+      <stop offset=".045" stop-color="#f5af91"/>
+      <stop offset=".19" stop-color="#ffd2ad"/>
+      <stop offset=".42" stop-color="#f7b696"/>
+      <stop offset=".67" stop-color="#ec9e80"/>
+      <stop offset=".9" stop-color="#bb665b"/>
+      <stop offset="1" stop-color="#dc8b83"/>
+    </linearGradient>
+    <linearGradient id="digit" x2="0" y2="1">
+      <stop stop-color="#bf7169"/>
+      <stop offset=".13" stop-color="#f5ae92"/>
+      <stop offset=".3" stop-color="#ffcfaa"/>
+      <stop offset=".51" stop-color="#fcb99a"/>
+      <stop offset=".73" stop-color="#ed997f"/>
+      <stop offset=".92" stop-color="#b66059"/>
+      <stop offset="1" stop-color="#d7827e"/>
+    </linearGradient>
+    <radialGradient id="warm">
+      <stop stop-color="#d1685c" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#de7060" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheen">
+      <stop stop-color="#ffddba"/>
+      <stop offset="1" stop-color="#ffcfaa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blend">
+      <stop offset=".82" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="root"><rect width="163" height="52" y="-26" fill="url(#blend)"/></mask>
+    <linearGradient id="thumbBlend">
+      <stop offset=".33" stop-color="white"/>
+      <stop offset=".6" stop-color="#888"/>
+      <stop offset=".86" stop-color="black"/>
+    </linearGradient>
+    <mask id="thumb"><rect width="155" height="96" y="-48" fill="url(#thumbBlend)"/></mask>
+    <filter id="soft" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="contact" x="-15%" y="-25%" width="130%" height="155%">
+      <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#402053" flood-opacity=".29"/>
+      <feDropShadow dx="0" dy="2.3" stdDeviation="1.7" flood-color="#4c2948" flood-opacity=".18"/>
+    </filter>
+    <g id="joint">
+      <ellipse rx="16" ry="13" fill="url(#warm)" opacity=".55"/>
+      <g stroke="#ab5446" fill="none" stroke-linecap="round" opacity=".26">
+        <path d="M-3 -6 Q-5 -2 -3 5 M0 -8 Q-2 -2 0 7 M3 -4 Q2 0 3 3" stroke-width=".95"/>
+        <path d="M-1 -6 Q-2 -1 -1 4" stroke="#ffe0ca" stroke-width="1.5"/>
+      </g>
+    </g>
+    <!-- The free edge of the matching nail is (0, 0) in each finger's frame. -->
+    <g id="finger" mask="url(#root)">
+      <path d="M7 0C7 -7 12 -10.5 22 -11.6 Q29 -12.4 39 -12.8
+        C50 -15 56 -13.2 64 -13.8 C75 -14 83 -16.3 90 -15.5
+        C104 -14 115 -16 124 -17 C139 -19 159 -18 163 -12
+        V12 C148 18 133 18.3 119 16.6 Q102 15.1 90 16
+        C80 16.7 68 13.6 60 13.8 Q50 14.7 42 13.4
+        C28 12.1 8 14.3 7 0Z" fill="url(#digit)"/>
+      <ellipse cx="25" cy="-.5" rx="26" ry="13" fill="url(#warm)"/>
+      <path d="M15 -8 Q27 -12 44 -10 M58 -10 Q66 -10 76 -11 M99 -12 L125 -13" fill="none" stroke="#fff1e1" stroke-opacity=".43" stroke-width="1.4" stroke-linecap="round"/>
+      <use href="#joint" transform="translate(49 0) scale(.75)"/>
+      <use href="#joint" transform="translate(87 0)"/>
+      <ellipse cx="75" cy="-4" rx="19" ry="8" fill="url(#sheen)" opacity=".55"/>
+      <ellipse cx="120" cy="-5" rx="25" ry="10" fill="url(#sheen)" opacity=".55"/>
+    </g>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="#563952"/><stop offset=".15" stop-color="#e1dffe"/>
+      <stop offset=".27" stop-color="white"/><stop offset=".4" stop-color="#aeabd9"/>
+      <stop offset=".48" stop-color="#615975"/><stop offset=".61" stop-color="#e4ffff"/>
+      <stop offset=".71" stop-color="#fff"/><stop offset=".86" stop-color="#8d75a8"/>
+      <stop offset="1" stop-color="#625274"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".32" cy=".23" r=".9">
+      <stop stop-color="#fff"/><stop offset=".34" stop-color="#c9bbff"/>
+      <stop offset=".7" stop-color="#7a4edb"/><stop offset="1" stop-color="#453eac"/>
+    </radialGradient>
+    <linearGradient id="cuff" x2="0" y2="1">
+      <stop stop-color="#aa97ed"/><stop offset=".09" stop-color="#ebe1ff"/>
+      <stop offset=".26" stop-color="#faf7ff"/><stop offset=".52" stop-color="#d2befc"/>
+      <stop offset=".83" stop-color="#9482dc"/><stop offset="1" stop-color="#c1acff"/>
+    </linearGradient>
+    <path id="band" d="M653 265 Q676 262 697 267 C705 271 690 290 690 331 C688 375 707 398 694 402 Q667 405 646 398 C631 393 628 277 653 265Z"/>
+    <pattern id="rib" width="80" height="8.5" patternUnits="userSpaceOnUse" patternTransform="rotate(4)">
+      <path d="M0 1H80" stroke="#fff" stroke-width="2" opacity=".5"/>
+      <path d="M0 6H80" stroke="#7654c1" stroke-width="2" opacity=".35"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="white"/><stop offset=".24" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="sleeveEnd" maskUnits="userSpaceOnUse" x="320" y="200" width="480" height="285">
+      <rect x="320" y="200" width="331" height="285" fill="white"/>
+      <rect x="650" y="200" width="131" height="285" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <g mask="url(#sleeveEnd)">
+    <g filter="url(#contact)">
+      <!-- Back of the hand and web between the thumb and index finger. -->
+      <path d="M526 265 C563 262 594 276 616 279 Q632 282 670 277 L716 276
+        L712 389 C655 377 630 380 609 391 C578 407 553 405 529.48 415.38
+        C506.86 426.2 490.13 427.27 485.47 415.13 C482.46 404.51 490.72 398.12 509.39 390.95
+        C524 385 529 375 509 369 L513 342 517 307Z" fill="url(#skin)"/>
+      <path d="M602 284 Q557 271 532 278 M611 311 Q559 293 528 299 M604 330 Q562 321 523 327 M600 347 Q558 350 524 354" fill="none" stroke="#ce7367" stroke-width="6" opacity=".24" filter="url(#soft)"/>
+      <ellipse cx="566" cy="313" rx="78" ry="48" fill="url(#sheen)" opacity=".52"/>
+      <use href="#finger" transform="translate(432 263) rotate(8) scale(.76 .82)"/>
+      <use href="#finger" transform="translate(395 290) rotate(4) scale(.952 .96)"/>
+      <use href="#finger" transform="translate(378 326) rotate(1) scale(1.05 1.03)"/>
+      <use href="#finger" transform="translate(395 366) rotate(-5) scale(.95 1.04)"/>
+      <!-- The thumb fans out at the near edge of the palm. -->
+      <g transform="translate(478 418) rotate(-21)">
+        <path d="M8 0 C9 -11 19 -14 39 -14 C59 -14 58 -19 87 -22
+          Q122 -26 148 -9 L145 20 C124 24 113 22 95 21
+          C77 19 67 15 49 16 C24 18 8 13 8 0Z" fill="url(#digit)" mask="url(#thumb)"/>
+        <ellipse cx="92" cy="-4" rx="44" ry="19" fill="url(#sheen)" opacity=".54"/>
+        <ellipse cx="33" cy="0" rx="32" ry="14" fill="url(#warm)" opacity=".6"/>
+        <use href="#joint" transform="translate(52 0) rotate(8)"/>
+        <path d="M16 -9 Q30 -13 44 -11" stroke="#ffe6ce" stroke-width="2" opacity=".55" fill="none"/>
+      </g>
+      <!-- A small silver ring with a lavender stone. -->
+      <g transform="translate(493 297) rotate(4)">
+        <path d="M-2 -15 Q-11 1 -2 15" fill="none" stroke="#ae4f47" stroke-width="8" opacity=".36"/>
+        <path d="M-2 -15 Q-10 0 -2 15 L5 15 Q-3 0 5 -15Z" fill="url(#chrome)" stroke="#78658a" stroke-width=".55"/>
+        <circle cx="-2" cy="-4" r="6.6" fill="url(#chrome)" stroke="#fff" stroke-width=".65"/>
+        <circle cx="-2" cy="-4" r="4.4" fill="url(#gem)"/>
+        <path d="M-6 -15 -5 -9 0 -8 -5 -7 -6 -2 -7 -7 -12 -8 -7 -9Z" fill="white"/>
+      </g>
+      <!-- Soft ribbed cuff leading out of the illustration. -->
+      <path d="M656 276 Q631 331 655 385" stroke="#954d55" stroke-width="21" fill="none" opacity=".6" filter="url(#soft)"/>
+      <path d="M665 277 C700 263 716 242 749 255 L800 267 V426 Q730 439 667 391Z" fill="url(#cuff)"/>
+      <g transform="rotate(3 662 332)">
+        <use href="#band" fill="url(#cuff)" stroke="#bcabeb" stroke-width="1.4"/>
+        <use href="#band" fill="url(#rib)"/>
+        <path d="M654 267 C633 282 633 383 648 397" stroke="#fff" stroke-width="3" opacity=".58" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

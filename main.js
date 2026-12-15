@@ -109,37 +109,39 @@ function prepareColor(){
 
 const clamp=n=>Math.min(1,Math.max(0,n));
 const ease=n=>n*n*(3-2*n);
-// Project five horizontal samples onto the curved rest, from little finger
-// to thumb. Layout, brush contact and the scan share these viewBox units.
+// Free edge of each nail and its angle toward the cuticle on hand.svg.
+// Coordinates are in the arm's 704 × 500 viewBox, from pinky to thumb.
 const template=nail.parentElement;
-const guides=$(".guides");
 const surfaces=[
-  {right:532, center:281, length:61, width:22},
-  {right:599, center:309, length:71, width:25},
-  {right:638, center:341, length:79, width:28},
-  {right:614, center:375, length:75, width:27},
-  {right:523, center:405, length:84, width:32}
+  {x:432, y:263, length:26, width:15, angle:8},
+  {x:395, y:290, length:31, width:18, angle:4},
+  {x:378, y:326, length:34, width:19, angle:1},
+  {x:395, y:366, length:32, width:19, angle:-5},
+  {x:478, y:418, length:35, width:20, angle:-21}
 ].map((surface,index)=>{
-  const {right,center,length,width}=surface;
+  const {x,y,length,width,angle}=surface;
   const box=index ? template.cloneNode(true) : template;
   if(index)demo.insertBefore(box,scan);
-  const projected=length*nail.width/nail.height;
-  box.style.left=100*right/704+"%";
-  box.style.top=100*(center-width/2)/500+"%";
-  box.style.width=100*projected/704+"%";
-  box.style.setProperty("--depth",width/projected);
-  const guide=document.createElementNS(guides.namespaceURI,"rect");
-  const attrs={x:right-length-13,y:center-width/2-3,width:length+22,height:width+9,rx:(width+9)/2};
-  for(const [attr,value] of Object.entries(attrs))guide.setAttribute(attr,value);
-  guides.append(guide);
-  return {...surface,ctx:box.querySelector("canvas").getContext("2d")};
+  box.style.left=100*x/704+"%";
+  box.style.top=100*y/500+"%";
+  box.style.width=100*width/704+"%";
+  box.style.height=100*length/500+"%";
+  box.style.setProperty("--angle",angle+"deg");
+  const radians=angle*Math.PI/180;
+  return {...surface,cos:Math.cos(radians),sin:Math.sin(radians),ctx:box.querySelector("canvas").getContext("2d")};
 });
-function project(surface,{u,v}){
-  return {x:surface.right-v/nail.height*surface.length,
-          y:surface.center+(u/nail.width-.5)*surface.width};
+function project({x,y,cos,sin,length,width},{u,v}){
+  const along=v/nail.height*length, across=(.5-u/nail.width)*width;
+  return {x:x+along*cos-across*sin, y:y+along*sin+across*cos};
 }
-const scanFrom=Math.min(...surfaces.map(n=>n.right-n.length))-10;
-const scanTo=Math.max(...surfaces.map(n=>n.right))+10;
+function nearNail(point,surface){
+  const {x,y,cos,sin,length,width}=surface;
+  const dx=point.x-x,dy=point.y-y;
+  const along=dx*cos+dy*sin,across=dy*cos-dx*sin;
+  return along>=-12 && along<=length+12 && Math.abs(across)<=width/2+10;
+}
+const scanFrom=Math.min(...surfaces.map(n=>n.x))-10;
+const scanTo=Math.max(...surfaces.map(n=>n.x+n.length*n.cos))+10;
 const home={x:430,y:208};
 let currentTip=home;
 const between=(a,b,t,lift=0)=>({
@@ -288,7 +290,7 @@ function pick(i){
   $(".colors").style.setProperty("--tone",value);
   demo.style.setProperty("--tone",value);
   $$(".sample").forEach((button,j)=>button.setAttribute("aria-pressed",j===i));
-  demo.setAttribute("aria-label","Ella Robot painting five nails in "+name+".");
+  demo.setAttribute("aria-label","Ella Robot painting all five nails on a hand in "+name+".");
   runDemo();
 }
 // Keep the resting positions in CSS. Pointer displacement is layered over
@@ -432,16 +434,15 @@ arm.addEventListener("pointermove",e=>{
   if(e.pointerId!==steering?.id)return;
   const {x,y,tip,ratio}=steering;
   positionArm({
-    x:Math.min(650,Math.max(410,tip.x+(e.clientX-x)*ratio)),
-    y:Math.min(420,Math.max(206,tip.y+(e.clientY-y)*ratio))
+    x:Math.min(650,Math.max(scanFrom,tip.x+(e.clientX-x)*ratio)),
+    y:Math.min(430,Math.max(206,tip.y+(e.clientY-y)*ratio))
   });
 });
 function releaseArm(e){
   if(e.pointerId!==steering?.id)return;
   const tap=Math.hypot(e.clientX-steering.x,e.clientY-steering.y)<5;
   const from=currentTip;
-  const overNails=surfaces.some(n=>Math.abs(from.y-n.center)<n.width/2+18 &&
-    from.x>=n.right-n.length-22 && from.x<=n.right+22);
+  const overNails=surfaces.some(n=>nearNail(from,n));
   const repaint=e.type==="pointerup" && (tap || overNails || demo.classList.contains("running"));
   steering=null;
   arm.classList.remove("steering");
