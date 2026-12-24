@@ -21,7 +21,7 @@ for (const [i, [x, y, size]] of glints.entries()) {
 
 // Let the artwork spring back without moving the surrounding text.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-for (const item of document.querySelectorAll(".jewel, .brand img")) {
+for (const item of document.querySelectorAll(".jewel, .ribbon")) {
   item.classList.add("movable");
   item.addEventListener("pointerdown", event => {
     if (reduced.matches || !event.isPrimary || event.button !== 0) return;
@@ -38,3 +38,55 @@ for (const item of document.querySelectorAll(".jewel, .brand img")) {
     }, {once: true});
   });
 }
+
+// Keep the existing signup service's request format and source tag.
+const endpoint = "https://script.google.com/macros/s/AKfycbyfdwbYHLM8qfSGp3HO0lx72WEPYbyt4m9-qlAHxDPMWfMu85XzRWAF2B2L9A9Csjl-/exec";
+const updates = document.querySelector(".updates");
+const email = updates.elements.email;
+const submit = updates.querySelector("button");
+const feedback = document.querySelector("#response");
+
+email.addEventListener("input", () => {
+  email.removeAttribute("aria-invalid");
+  feedback.textContent = "";
+});
+
+updates.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submit.disabled || updates.elements.company.value) return;
+  const address = email.value.trim();
+  if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+    feedback.textContent = "Please enter a valid email address.";
+    email.setAttribute("aria-invalid", "true");
+    email.focus();
+    return;
+  }
+
+  email.readOnly = true;
+  submit.disabled = true;
+  submit.textContent = "Joining…";
+  feedback.textContent = "";
+  const request = new AbortController();
+  const timeout = setTimeout(() => request.abort(), 18000);
+  try {
+    const result = await fetch(endpoint, {
+      method: "POST",
+      body: JSON.stringify({ email: address, source: "ellarobot-footer", page: location.pathname }),
+      signal: request.signal
+    });
+    if (!result.ok || (await result.json()).ok !== true) throw new Error("Signup unconfirmed");
+    updates.reset();
+    feedback.textContent = "You're on the list for updates.";
+  } catch {
+    const contact = document.createElement("a");
+    contact.href = "mailto:diane@ellarobot.com?subject=Ella%20Robot%20updates";
+    contact.textContent = "email us";
+    feedback.replaceChildren("Couldn't confirm. Try again or ", contact, ".");
+  } finally {
+    clearTimeout(timeout);
+    email.readOnly = false;
+    submit.disabled = false;
+    submit.textContent = "Get updates";
+  }
+});
+updates.hidden = false;

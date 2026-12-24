@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://ellarobot.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ella Robot">
-  <meta property="og:image" content="https://ellarobot.com/assets/ella-coming-soon.jpg">
-  <meta property="og:image:secure_url" content="https://ellarobot.com/assets/ella-coming-soon.jpg">
+  <meta property="og:image" content="https://ellarobot.com/assets/ella-coming-soon.jpg?v=wide">
+  <meta property="og:image:secure_url" content="https://ellarobot.com/assets/ella-coming-soon.jpg?v=wide">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ella Robot">
   <meta name="twitter:description" content="Consumer physical AI. Coming soon.">
-  <meta name="twitter:image" content="https://ellarobot.com/assets/ella-coming-soon.jpg">
+  <meta name="twitter:image" content="https://ellarobot.com/assets/ella-coming-soon.jpg?v=wide">
   <meta name="twitter:image:alt" content="Ella Robot — Consumer physical AI. Coming soon.">
-  <link rel="image_src" href="https://ellarobot.com/assets/ella-coming-soon-square.jpg">
+  <link rel="image_src" href="https://ellarobot.com/assets/ella-coming-soon-square.jpg?v=wide">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -32,8 +32,8 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="preload" as="image" href="assets/sky.webp">
-  <link rel="stylesheet" href="styles.css?v=soon">
-  <script defer src="main.js?v=soon"></script>
+  <link rel="stylesheet" href="styles.css?v=updates">
+  <script defer src="main.js?v=updates"></script>
 </head>
 <body>
   <main class="dream">
@@ -45,11 +45,19 @@
       <i class="jewel star"></i>
     </div>
     <div class="brand">
-      <img src="assets/ella-ribbon.webp?v=large" width="1684" height="934" alt="Ella" fetchpriority="high" draggable="false">
-      <span>Robot</span>
+      <img class="ribbon" src="assets/ella-ribbon.webp?v=large" width="1684" height="934" alt="Ella" fetchpriority="high" draggable="false">
+      <img class="wordmark" src="assets/robot.svg" width="429" height="60" alt="Robot" draggable="false">
     </div>
     <h1>coming soon.</h1>
     <p>Consumer physical AI</p>
+    <form class="updates" id="waitlist" aria-label="Email updates" method="post" novalidate hidden>
+      <input type="email" id="email" name="email" aria-label="Email address" placeholder="Email address"
+             aria-describedby="response" autocomplete="email" autocapitalize="none" maxlength="254" required>
+      <input type="text" name="company" autocomplete="off" tabindex="-1" hidden>
+      <button type="submit">Get updates</button>
+      <div id="response" role="status" aria-live="polite"></div>
+    </form>
+    <noscript><p>Enable JavaScript to sign up for email updates.</p></noscript>
   </main>
 </body>
 </html>
